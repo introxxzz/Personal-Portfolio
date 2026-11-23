@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
+import OrbitingSkills from "./ui/orbiting-skills";
 
 const skillCategories = {
   "Programming": [
@@ -77,6 +78,13 @@ export default function Skills() {
         <h2 className="text-5xl font-bold text-center mb-16 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
           Technical Skills
         </h2>
+
+        {/* Orbiting Skills Visualization */}
+        <div className="flex justify-center mb-20">
+          <div className="w-full max-w-2xl h-[500px] flex items-center justify-center">
+            <OrbitingSkills />
+          </div>
+        </div>
 
         {/* Technical Skills */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
