@@ -76,7 +76,7 @@ export default function WaveBackground() {
           frequency: 0.008 + i * 0.002,
           phase: Math.random() * Math.PI * 2,
           speed: 0.015 + i * 0.003,
-          color: i % 2 === 0 ? "168, 85, 247" : "34, 211, 238", // purple or cyan
+          color: i % 2 === 0 ? "200, 200, 200" : "120, 120, 120", // grey or charcoal
           opacity: 0.12 - i * 0.008,
         });
       }

@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import Navigation from "@/components/Navigation";
 import LandingScreen from "@/components/LandingScreen";
-import About from "@/components/About";
 import Skills from "@/components/Skills";
 import Projects from "@/components/Projects";
 import Experience from "@/components/Experience";
@@ -11,6 +10,7 @@ import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import CursorEffect from "@/components/CursorEffect";
 import Mascot from "@/components/Mascot";
+import DotGridBackground from "@/components/DotGridBackground";
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -25,12 +25,12 @@ export default function Home() {
 
   return (
     <div className="relative">
+      <DotGridBackground />
       <CursorEffect />
       <Mascot />
       <Navigation />
       <main className="relative z-10">
         <LandingScreen />
-        <About />
         <Skills />
         <Projects />
         <Experience />

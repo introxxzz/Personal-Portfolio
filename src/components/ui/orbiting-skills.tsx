@@ -4,7 +4,7 @@ import React, { useEffect, useState, memo } from 'react';
 
 // --- Type Definitions ---
 type IconType = 'html' | 'css' | 'javascript' | 'react' | 'node' | 'tailwind';
-type GlowColor = 'cyan' | 'purple';
+type GlowColor = 'grey' | 'charcoal';
 
 interface SkillIconProps {
   type: IconType;
@@ -102,33 +102,33 @@ const skillsConfig: SkillConfig[] = [
   // Inner Orbit
   { 
     id: 'html',
-    orbitRadius: 100, size: 40, speed: 1, iconType: 'html', phaseShift: 0, glowColor: 'cyan',
+    orbitRadius: 100, size: 40, speed: 1, iconType: 'html', phaseShift: 0, glowColor: 'grey',
     label: 'HTML5'
   },
   { 
     id: 'css',
-    orbitRadius: 100, size: 45, speed: 1, iconType: 'css', phaseShift: (2 * Math.PI) / 3, glowColor: 'cyan',
+    orbitRadius: 100, size: 45, speed: 1, iconType: 'css', phaseShift: (2 * Math.PI) / 3, glowColor: 'grey',
     label: 'CSS3'
   },
   { 
     id: 'javascript',
-    orbitRadius: 100, size: 40, speed: 1, iconType: 'javascript', phaseShift: (4 * Math.PI) / 3, glowColor: 'cyan',
+    orbitRadius: 100, size: 40, speed: 1, iconType: 'javascript', phaseShift: (4 * Math.PI) / 3, glowColor: 'grey',
     label: 'JavaScript'
   },
   // Outer Orbit
   { 
     id: 'react',
-    orbitRadius: 180, size: 50, speed: -0.6, iconType: 'react', phaseShift: 0, glowColor: 'purple',
+    orbitRadius: 180, size: 50, speed: -0.6, iconType: 'react', phaseShift: 0, glowColor: 'charcoal',
     label: 'React'
   },
   { 
     id: 'node',
-    orbitRadius: 180, size: 45, speed: -0.6, iconType: 'node', phaseShift: (2 * Math.PI) / 3, glowColor: 'purple',
+    orbitRadius: 180, size: 45, speed: -0.6, iconType: 'node', phaseShift: (2 * Math.PI) / 3, glowColor: 'charcoal',
     label: 'Node.js'
   },
   { 
     id: 'tailwind',
-    orbitRadius: 180, size: 40, speed: -0.6, iconType: 'tailwind', phaseShift: (4 * Math.PI) / 3, glowColor: 'purple',
+    orbitRadius: 180, size: 40, speed: -0.6, iconType: 'tailwind', phaseShift: (4 * Math.PI) / 3, glowColor: 'charcoal',
     label: 'Tailwind CSS'
   },
 ];
@@ -154,19 +154,19 @@ const OrbitingSkill = memo(({ config, angle }: OrbitingSkillProps) => {
       onMouseLeave={() => setIsHovered(false)}
     >
       <div
-        className={`relative w-full h-full p-2 bg-gray-800/90 backdrop-blur-sm
+        className={`relative w-full h-full p-2 bg-[#18181b]/95 backdrop-blur-sm border border-zinc-700
           rounded-full flex items-center justify-center
           transition-all duration-300 cursor-pointer
-          ${isHovered ? 'scale-125 shadow-2xl' : 'shadow-lg hover:shadow-xl'}`}
+          ${isHovered ? 'scale-125 shadow-2xl border-zinc-400' : 'shadow-lg hover:shadow-xl'}`}
         style={{
           boxShadow: isHovered 
-            ? `0 0 30px ${iconComponents[iconType]?.color}40, 0 0 60px ${iconComponents[iconType]?.color}20`
+            ? `0 0 25px rgba(220, 220, 220, 0.35)`
             : undefined
         }}
       >
         <SkillIcon type={iconType} />
         {isHovered && (
-          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-gray-900/95 backdrop-blur-sm rounded text-xs text-white whitespace-nowrap pointer-events-none">
+          <div className="absolute -bottom-8 left-1/2 -translate-x-1/2 px-2 py-1 bg-zinc-900 border border-zinc-700 rounded text-xs text-zinc-200 whitespace-nowrap pointer-events-none tracking-wider">
             {label}
           </div>
         )}
@@ -177,21 +177,21 @@ const OrbitingSkill = memo(({ config, angle }: OrbitingSkillProps) => {
 OrbitingSkill.displayName = 'OrbitingSkill';
 
 // --- Optimized Orbit Path Component ---
-const GlowingOrbitPath = memo(({ radius, glowColor = 'cyan', animationDelay = 0 }: GlowingOrbitPathProps) => {
+const GlowingOrbitPath = memo(({ radius, glowColor = 'grey', animationDelay = 0 }: GlowingOrbitPathProps) => {
   const glowColors = {
-    cyan: {
-      primary: 'rgba(6, 182, 212, 0.4)',
-      secondary: 'rgba(6, 182, 212, 0.2)',
-      border: 'rgba(6, 182, 212, 0.3)'
+    grey: {
+      primary: 'rgba(200, 200, 200, 0.3)',
+      secondary: 'rgba(150, 150, 150, 0.12)',
+      border: 'rgba(180, 180, 180, 0.25)'
     },
-    purple: {
-      primary: 'rgba(147, 51, 234, 0.4)',
-      secondary: 'rgba(147, 51, 234, 0.2)',
-      border: 'rgba(147, 51, 234, 0.3)'
+    charcoal: {
+      primary: 'rgba(120, 120, 120, 0.25)',
+      secondary: 'rgba(70, 70, 70, 0.12)',
+      border: 'rgba(90, 90, 90, 0.25)'
     }
   };
 
-  const colors = glowColors[glowColor] || glowColors.cyan;
+  const colors = glowColors[glowColor] || glowColors.grey;
 
   return (
     <div
@@ -207,7 +207,7 @@ const GlowingOrbitPath = memo(({ radius, glowColor = 'cyan', animationDelay = 0 
         className="absolute inset-0 rounded-full animate-pulse"
         style={{
           background: `radial-gradient(circle, transparent 30%, ${colors.secondary} 70%, ${colors.primary} 100%)`,
-          boxShadow: `0 0 60px ${colors.primary}, inset 0 0 60px ${colors.secondary}`,
+          boxShadow: `0 0 50px ${colors.primary}, inset 0 0 50px ${colors.secondary}`,
           animation: 'pulse 4s ease-in-out infinite',
           animationDelay: `${animationDelay}s`,
         }}
@@ -248,8 +248,8 @@ export default function OrbitingSkills() {
   }, [isPaused]);
 
   const orbitConfigs: Array<{ radius: number; glowColor: GlowColor; delay: number }> = [
-    { radius: 100, glowColor: 'cyan', delay: 0 },
-    { radius: 180, glowColor: 'purple', delay: 1.5 }
+    { radius: 100, glowColor: 'grey', delay: 0 },
+    { radius: 180, glowColor: 'charcoal', delay: 1.5 }
   ];
 
   return (
@@ -259,8 +259,8 @@ export default function OrbitingSkills() {
         <div 
           className="absolute inset-0" 
           style={{
-            backgroundImage: `radial-gradient(circle at 25% 25%, #374151 0%, transparent 50%),
-                              radial-gradient(circle at 75% 75%, #4B5563 0%, transparent 50%)`,
+            backgroundImage: `radial-gradient(circle at 25% 25%, #27272a 0%, transparent 50%),
+                              radial-gradient(circle at 75% 75%, #18181b 0%, transparent 50%)`,
           }}
         />
       </div>
@@ -271,15 +271,15 @@ export default function OrbitingSkills() {
         onMouseLeave={() => setIsPaused(false)}
       >
         {/* Central "Code" Icon with enhanced glow */}
-        <div className="w-20 h-20 bg-gradient-to-br from-gray-700 to-gray-900 rounded-full flex items-center justify-center z-10 relative shadow-2xl">
-          <div className="absolute inset-0 rounded-full bg-cyan-500/30 blur-xl animate-pulse"></div>
-          <div className="absolute inset-0 rounded-full bg-purple-500/20 blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+        <div className="w-20 h-20 bg-gradient-to-br from-zinc-700 via-zinc-800 to-zinc-950 rounded-full flex items-center justify-center z-10 relative shadow-2xl border border-zinc-600">
+          <div className="absolute inset-0 rounded-full bg-zinc-300/20 blur-xl animate-pulse"></div>
+          <div className="absolute inset-0 rounded-full bg-zinc-500/15 blur-2xl animate-pulse" style={{ animationDelay: '1s' }}></div>
           <div className="relative z-10">
             <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="url(#gradient)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
               <defs>
                 <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#06B6D4" />
-                  <stop offset="100%" stopColor="#9333EA" />
+                  <stop offset="0%" stopColor="#FFFFFF" />
+                  <stop offset="100%" stopColor="#A1A1AA" />
                 </linearGradient>
               </defs>
               <polyline points="16 18 22 12 16 6"></polyline>

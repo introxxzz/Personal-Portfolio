@@ -4,34 +4,34 @@ import { useState, useRef } from "react";
 import OrbitingSkills from "./ui/orbiting-skills";
 
 const skillCategories = {
-  "Programming": [
+  "Programming & Web": [
     { name: "Python", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
-    { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" },
     { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" },
-    { name: "SQL", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" },
-  ],
-  "Frontend": [
-    { name: "React.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
-    { name: "Next.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg" },
-    { name: "Tailwind CSS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg" },
+    { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
     { name: "HTML5", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" },
     { name: "CSS3", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" },
   ],
-  "Backend": [
-    { name: "Firebase", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" },
-    { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
-  ],
-  "AI / ML": [
-    { name: "TensorFlow", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg" },
-    { name: "PyTorch", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg" },
-    { name: "Scikit-learn", icon: "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" },
+  "AI & Machine Learning": [
     { name: "NLP", icon: "https://cdn-icons-png.flaticon.com/512/2103/2103633.png" },
+    { name: "DistilBERT", icon: "https://cdn-icons-png.flaticon.com/512/8618/8618881.png" },
+    { name: "XGBoost", icon: "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" },
+    { name: "SBERT", icon: "https://cdn-icons-png.flaticon.com/512/2103/2103633.png" },
+    { name: "Scikit-learn", icon: "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" },
   ],
-  "Tools": [
-    { name: "Git", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg" },
-    { name: "GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" },
-    { name: "Figma", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" },
-    { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" },
+  "Data Science & Tools": [
+    { name: "Pandas", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pandas/pandas-original.svg" },
+    { name: "NumPy", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" },
+    { name: "SHAP", icon: "https://upload.wikimedia.org/wikipedia/commons/0/05/Scikit_learn_logo_small.svg" },
+    { name: "FAISS", icon: "https://cdn-icons-png.flaticon.com/512/8618/8618881.png" },
+    { name: "Data Preprocessing", icon: "https://cdn-icons-png.flaticon.com/512/2103/2103633.png" },
+  ],
+  "Backend & Databases": [
+    { name: "FastAPI", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg" },
+    { name: "SQLite", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/sqlite/sqlite-original.svg" },
+  ],
+  "Development Areas": [
+    { name: "Full Stack Dev", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" },
+    { name: "UI/UX Design", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" },
   ],
 };
 
@@ -73,9 +73,9 @@ export default function Skills() {
   };
 
   return (
-    <section id="skills" className="relative min-h-screen py-20 px-4 bg-gradient-to-b from-gray-900 to-gray-800">
+    <section id="skills" className="relative min-h-screen py-20 px-4">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-5xl font-bold text-center mb-16 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+        <h2 className="text-5xl font-bold text-center mb-16 bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent tracking-widest">
           Technical Skills
         </h2>
 
@@ -91,10 +91,10 @@ export default function Skills() {
           {Object.entries(skillCategories).map(([category, skills]) => (
             <div
               key={category}
-              className="group backdrop-blur-xl bg-gray-800/40 p-6 rounded-2xl border border-purple-500/20 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20"
+              className="group backdrop-blur-xl bg-[#18181b]/90 p-6 rounded-2xl border border-zinc-700 hover:border-zinc-400 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-700/20"
             >
-              <h4 className="text-xl font-semibold mb-6 text-purple-400 flex items-center gap-2">
-                <span className="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+              <h4 className="text-lg font-bold mb-6 text-zinc-200 flex items-center gap-2 tracking-wider">
+                <span className="w-2 h-2 bg-zinc-400 rounded-full animate-pulse"></span>
                 {category}
               </h4>
               <div className="flex flex-wrap gap-3">
@@ -107,7 +107,7 @@ export default function Skills() {
                       onDragStart={(e) => handleDragStart(e, skill.name, category)}
                       onDrag={(e) => handleDrag(e, skill.name)}
                       onDragEnd={() => handleDragEnd(skill.name)}
-                      className={`group/skill relative px-4 py-2 bg-gray-900/60 backdrop-blur-sm rounded-xl border border-gray-700 hover:border-purple-500 hover:bg-purple-500/10 hover:scale-110 hover:shadow-lg hover:shadow-purple-500/30 transition-all duration-300 cursor-move ${
+                      className={`group/skill relative px-4 py-2 bg-zinc-900/90 backdrop-blur-sm rounded-xl border border-zinc-700 hover:border-zinc-400 hover:bg-zinc-800 hover:scale-105 hover:shadow-lg hover:shadow-zinc-700/30 transition-all duration-300 cursor-move ${
                         draggedSkill?.name === skill.name ? "opacity-50" : ""
                       }`}
                       style={{
@@ -119,10 +119,10 @@ export default function Skills() {
                         <img 
                           src={skill.icon} 
                           alt={skill.name}
-                          className="w-6 h-6 group-hover/skill:scale-125 group-hover/skill:rotate-12 transition-all duration-300"
-                          style={{ filter: "drop-shadow(0 0 8px rgba(168, 85, 247, 0.4))" }}
+                          className="w-5 h-5 group-hover/skill:scale-110 transition-all duration-300"
+                          style={{ filter: "drop-shadow(0 0 6px rgba(220, 220, 220, 0.2))" }}
                         />
-                        <span className="text-sm text-gray-200 font-medium group-hover/skill:text-purple-300 transition-colors">
+                        <span className="text-xs text-zinc-300 font-semibold tracking-wider group-hover/skill:text-white transition-colors">
                           {skill.name}
                         </span>
                       </div>

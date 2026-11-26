@@ -1,28 +1,12 @@
 "use client";
 
-import { useState } from "react";
-
 export default function About() {
-  const [isHovered, setIsHovered] = useState(false);
-
   return (
-    <section id="about" className="relative min-h-screen flex items-center py-20 px-4 bg-gray-900">
-      {/* Background Silhouette - Clearly Visible Grey */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden">
-        <img
-          src="/silhouette.png"
-          alt=""
-          className="w-auto h-full object-contain opacity-20"
-          style={{
-            filter: 'brightness(1.8) grayscale(1) contrast(0.8)',
-          }}
-        />
-      </div>
-
+    <section id="about" className="relative min-h-screen flex items-center py-20 px-4 bg-[#0c0c0e]">
       <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-12 items-center relative z-10">
         {/* Image */}
         <div className="relative group">
-          <div className="w-full aspect-square rounded-2xl bg-gradient-to-br from-purple-500/20 to-cyan-500/20 backdrop-blur-sm border border-purple-500/30 overflow-hidden hover:scale-105 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/30">
+          <div className="w-full aspect-square rounded-2xl bg-[#18181b]/80 backdrop-blur-sm border border-zinc-700 overflow-hidden hover:scale-105 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-700/30">
             <img 
               src="/profile.jpg" 
               alt="Abdul Rahman Rizwan" 
@@ -33,22 +17,18 @@ export default function About() {
         </div>
 
         {/* Content */}
-        <div
-          onMouseEnter={() => setIsHovered(true)}
-          onMouseLeave={() => setIsHovered(false)}
-          className="backdrop-blur-xl bg-gray-800/40 p-8 rounded-2xl border border-purple-500/20 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-500/20"
-        >
-          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+        <div className="backdrop-blur-xl bg-[#18181b]/80 p-8 rounded-2xl border border-zinc-700 hover:border-zinc-400 transition-all duration-500 hover:shadow-2xl hover:shadow-zinc-700/20">
+          <h2 className="text-5xl font-bold mb-6 bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent tracking-widest">
             About Me
           </h2>
-          <p className="text-gray-300 text-lg leading-relaxed mb-4">
-            I'm Abdul Rahman Rizwan, a passionate Full Stack Developer and AI enthusiast with a deep interest in building intelligent, scalable systems.
+          <p className="text-zinc-300 text-lg leading-relaxed mb-4">
+            I'm Abdul Rahman Rizwan A R, a Computer Science & Engineering student at RMK Engineering College, Chennai, with strong foundations in Artificial Intelligence, Machine Learning, and Full Stack Development.
           </p>
-          <p className="text-gray-300 text-lg leading-relaxed mb-4">
-            My expertise spans across modern web technologies, machine learning, and AI-driven solutions. I specialize in creating seamless user experiences while leveraging cutting-edge AI to solve complex problems.
+          <p className="text-zinc-300 text-lg leading-relaxed mb-4">
+            Experienced in developing practical AI applications, including fake-job detection systems (JobShield) and industrial safety-precursor analysis (SIFense). Seeking opportunities to apply programming, data science, and web technology skills to practical, scalable solutions.
           </p>
-          <p className="text-gray-300 text-lg leading-relaxed">
-            From adaptive learning systems to decentralized AI agents, I'm driven by the challenge of pushing technological boundaries and creating impactful solutions.
+          <p className="text-zinc-300 text-lg leading-relaxed">
+            From multi-agent reinforcement learning policy ledgers to robust full-stack architectures, I build scalable systems with proven hackathon achievements, including Smart India Hackathon 2026 (Round 2) and HackNexa by Google.
           </p>
         </div>
       </div>

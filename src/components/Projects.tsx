@@ -2,65 +2,76 @@
 
 const projects = [
   {
-    title: "AI-Driven Adaptive Pedagogy Engine",
-    description: "An intelligent system that personalizes teaching strategies based on learner performance and behavioral patterns. Designed to adapt dynamically and improve educational outcomes through AI-driven insights.",
-    stack: ["Python", "Machine Learning", "Data Analysis"],
-  },
-  {
     title: "Policy Ledger Using Decentralized RL Agents",
-    description: "A decentralized decision-making framework leveraging multi-agent Reinforcement Learning for policy optimization. Built to enhance adaptability, transparency, and coordination in distributed environments.",
-    stack: ["Python", "Reinforcement Learning", "Multi-Agent Systems"],
+    description: "Developed a decentralized system concept using Reinforcement Learning agents to manage and optimize policy decisions across distributed environments. Implemented multi-agent coordination concepts to support transparency, adaptability, and decision efficiency in dynamic environments.",
+    stack: ["Reinforcement Learning", "Multi-Agent Systems", "Python", "Decentralized Systems"],
+    link: null,
   },
   {
-    title: "AI-Powered Crop Yield Prediction & Optimization",
-    description: "Predictive modeling system designed to forecast crop yields and optimize farming strategies. Focused on improving productivity using data-driven agricultural insights.",
-    stack: ["Python", "Machine Learning", "Predictive Analytics"],
+    title: "JobShield – Fake Job Detection",
+    description: "Contributed to a fake-job detection system using a weighted ensemble of DistilBERT, XGBoost, and Logistic Regression. Used text and structured job-posting features; incorporated SHAP, SBERT, FAISS, and proposed ADWIN drift monitoring. Evaluation reported AUC-ROC 0.9827 and FAKE-class F1-score 0.8485 after one training epoch.",
+    stack: ["DistilBERT", "XGBoost", "Logistic Regression", "SHAP", "SBERT", "FAISS", "Python"],
+    link: "https://github.com/introxxzz/jobshield.git",
   },
   {
-    title: "Fake Job Detection using BERT",
-    description: "NLP-based fraud detection system identifying fake job postings using transformer-based text classification. Improved classification reliability using class imbalance handling techniques.",
-    stack: ["BERT", "Python", "SMOTE/SMOTENC", "Scikit-learn"],
+    title: "SIFense – Safety Precursor Analysis",
+    description: "Worked on an AI/NLP solution to identify Serious Injury and Fatality precursors in unsafe-act, unsafe-condition, and near-miss reports. Solution concept includes Energy–Barrier scoring, causal-chain extraction, semantic matching, risk prioritization, and offline-first reporting. Selected for Round 2 of Smart India Hackathon 2026.",
+    stack: ["AI / NLP", "Energy-Barrier Scoring", "Semantic Matching", "Risk Prioritization", "Python"],
+    link: "https://github.com/introxxzz/SIFense.git",
   },
 ];
 
 export default function Projects() {
   return (
-    <section id="projects" className="relative min-h-screen py-20 px-4 bg-gray-900 dark:bg-gray-900 light:bg-gradient-to-b light:from-white light:to-purple-50 transition-colors duration-300">
+    <section id="projects" className="relative min-h-screen py-20 px-4 transition-colors duration-300">
       <div className="max-w-6xl mx-auto">
-        <h2 className="text-5xl font-bold text-center mb-16 bg-gradient-to-r from-purple-400 to-cyan-400 bg-clip-text text-transparent">
+        <h2 className="text-5xl font-bold text-center mb-16 bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent tracking-widest">
           Featured Projects
         </h2>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
           {projects.map((project, idx) => (
             <div
               key={idx}
-              className="group relative backdrop-blur-xl bg-gray-800/40 dark:bg-gray-800/40 light:bg-white/90 p-8 rounded-2xl border border-purple-500/20 dark:border-purple-500/20 light:border-purple-300 hover:border-cyan-500/50 transition-all duration-500 hover:scale-105 hover:shadow-2xl hover:shadow-purple-500/30 cursor-pointer"
+              className="group relative backdrop-blur-xl bg-[#18181b]/90 p-8 rounded-2xl border border-zinc-700 hover:border-zinc-400 transition-all duration-500 hover:scale-[1.02] hover:shadow-2xl hover:shadow-zinc-700/20 flex flex-col justify-between"
             >
-              {/* Glow Effect */}
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-500/0 to-cyan-500/0 group-hover:from-purple-500/10 group-hover:to-cyan-500/10 rounded-2xl transition-all duration-500" />
-
-              <div className="relative z-10">
-                <h3 className="text-2xl font-bold mb-4 text-white dark:text-white light:text-gray-900 group-hover:text-purple-300 dark:group-hover:text-purple-300 light:group-hover:text-purple-600 transition-colors">
+              <div>
+                <h3 className="text-2xl font-bold mb-4 text-white group-hover:text-zinc-200 transition-colors tracking-wide">
                   {project.title}
                 </h3>
-                <p className="text-gray-400 dark:text-gray-400 light:text-gray-700 mb-6 leading-relaxed">
+                <p className="text-zinc-400 mb-6 leading-relaxed text-sm">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
+              </div>
+              <div>
+                <div className="flex flex-wrap gap-2 mb-6">
                   {project.stack.map((tech) => (
                     <span
                       key={tech}
-                      className="group/tag px-3 py-1 text-sm bg-purple-500/20 dark:bg-purple-500/20 light:bg-purple-100 text-purple-300 dark:text-purple-300 light:text-purple-700 rounded-full border border-purple-500/30 dark:border-purple-500/30 light:border-purple-300 hover:scale-110 hover:rotate-3 transition-all duration-300 cursor-pointer"
+                      className="px-2.5 py-1 text-xs bg-zinc-800 text-zinc-300 rounded-md border border-zinc-700 hover:border-zinc-400 hover:bg-zinc-700 transition-all duration-300 font-medium tracking-wider"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
-                <button className="text-cyan-400 dark:text-cyan-400 light:text-cyan-600 hover:text-cyan-300 dark:hover:text-cyan-300 light:hover:text-cyan-700 font-semibold flex items-center gap-2 group-hover:gap-4 transition-all">
-                  View Details
-                  <span className="group-hover:translate-x-1 transition-transform">→</span>
-                </button>
+                {project.link ? (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-zinc-300 group-hover:text-white font-semibold flex items-center gap-2 group-hover:gap-3 transition-all tracking-wider text-sm hover:underline"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+                    <span>Project Overview</span>
+                    <span className="group-hover:translate-x-1 transition-transform">→</span>
+                  </a>
+                ) : (
+                  <div className="text-zinc-500 font-semibold flex items-center gap-2 tracking-wider text-sm">
+                    <span>Project Overview</span>
+                    <span>—</span>
+                  </div>
+                )}
               </div>
             </div>
           ))}

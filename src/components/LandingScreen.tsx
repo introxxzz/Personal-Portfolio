@@ -1,165 +1,116 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 export default function LandingScreen() {
-  const [currentStep, setCurrentStep] = useState(0);
-  const [greeting, setGreeting] = useState("");
-  const [typedText, setTypedText] = useState("");
-  const fullText = "Full Stack Developer | AI Enthusiast";
-
-  useEffect(() => {
-    // Step 0: Type "Welcome to my Portfolio"
-    if (currentStep === 0) {
-      const welcomeText = "Welcome to my Portfolio";
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i <= welcomeText.length) {
-          setGreeting(welcomeText.slice(0, i));
-          i++;
-        } else {
-          clearInterval(interval);
-          setTimeout(() => setCurrentStep(1), 1000);
-        }
-      }, 50);
-      return () => clearInterval(interval);
-    }
-
-    // Step 1: Clear and show "Hello, I'm"
-    if (currentStep === 1) {
-      setGreeting("");
-      setTimeout(() => {
-        setGreeting("Hello, I'm");
-        setTimeout(() => setCurrentStep(2), 800);
-      }, 300);
-    }
-
-    // Step 2: Show name
-    if (currentStep === 2) {
-      setTimeout(() => setCurrentStep(3), 500);
-    }
-
-    // Step 3: Type title
-    if (currentStep === 3) {
-      let i = 0;
-      const interval = setInterval(() => {
-        if (i <= fullText.length) {
-          setTypedText(fullText.slice(0, i));
-          i++;
-        } else {
-          clearInterval(interval);
-          setCurrentStep(4);
-        }
-      }, 80);
-      return () => clearInterval(interval);
-    }
-  }, [currentStep]);
-
   const scrollToSection = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
   };
 
   return (
-    <section id="home" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-gray-900 via-purple-900/20 to-gray-900">
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-20">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#4f4f4f2e_1px,transparent_1px),linear-gradient(to_bottom,#4f4f4f2e_1px,transparent_1px)] bg-[size:64px_64px]" />
+    <section id="home" className="relative min-h-screen flex items-center justify-center py-24 md:py-28 px-4 sm:px-6 overflow-hidden">
+      {/* Background Grid Pattern */}
+      <div className="absolute inset-0 opacity-20 pointer-events-none">
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#52525b20_1px,transparent_1px),linear-gradient(to_bottom,#52525b20_1px,transparent_1px)] bg-[size:56px_56px]" />
       </div>
 
-      {/* Floating Particles */}
-      {[...Array(20)].map((_, i) => (
+      {/* Floating Ambient Particles */}
+      {[...Array(16)].map((_, i) => (
         <div
           key={i}
-          className="absolute w-1 h-1 bg-purple-400/30 rounded-full animate-float"
+          className="absolute w-1 h-1 bg-zinc-400/25 rounded-full animate-float pointer-events-none"
           style={{
             left: `${Math.random() * 100}%`,
             top: `${Math.random() * 100}%`,
             animationDelay: `${Math.random() * 5}s`,
-            animationDuration: `${5 + Math.random() * 10}s`,
+            animationDuration: `${6 + Math.random() * 8}s`,
           }}
         />
       ))}
 
-      {/* Content */}
-      <div className="relative z-10 text-center px-4 w-full max-w-5xl">
-        {/* Greeting */}
-        {currentStep < 2 && (
-          <div className="mb-8 text-2xl md:text-3xl text-gray-400 font-light font-[family-name:var(--font-orbitron)] min-h-[3rem] flex items-center justify-center">
-            {greeting}
-            {currentStep === 0 && <span className="animate-pulse ml-1">|</span>}
-          </div>
-        )}
+      {/* Light Sweep Effect */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-zinc-500/5 to-transparent animate-sweep" />
+      </div>
 
-        {/* Name Section */}
-        {currentStep >= 2 && (
-          <>
-            {greeting && (
-              <div className="mb-4 text-2xl md:text-3xl text-gray-400 font-light font-[family-name:var(--font-orbitron)] animate-fade-in">
-                {greeting}
-              </div>
-            )}
-            
-            <div className="relative group mb-8">
-              {/* Background Initials */}
-              <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <span className="text-[20rem] font-bold text-purple-500/5 group-hover:text-purple-500/10 transition-all duration-500 select-none font-[family-name:var(--font-orbitron)]">
-                  AR
-                </span>
-              </div>
+      {/* Main Unified Content Grid */}
+      <div className="max-w-6xl mx-auto w-full grid md:grid-cols-12 gap-8 lg:gap-12 items-center relative z-10">
+        {/* Left Side: Profile Photo */}
+        <div className="md:col-span-5 lg:col-span-4 flex justify-center">
+          <div className="relative group w-64 h-64 sm:w-72 sm:h-72 md:w-full max-w-[320px] aspect-square">
+            {/* Subtle glow underneath */}
+            <div className="absolute -inset-1.5 rounded-3xl bg-zinc-500/10 blur-xl group-hover:bg-zinc-400/20 transition-all duration-500"></div>
 
-              {/* Name */}
-              <h1 className="relative text-5xl md:text-7xl lg:text-8xl font-bold cursor-pointer font-[family-name:var(--font-orbitron)] animate-slide-up">
-                <span className="inline-block hover:scale-110 hover:text-purple-400 transition-all duration-300 bg-gradient-to-r from-white via-purple-200 to-cyan-200 bg-clip-text text-transparent">
-                  Abdul Rahman Rizwan
-                </span>
-              </h1>
+            {/* Photo Card Frame */}
+            <div className="w-full h-full rounded-3xl bg-[#18181b]/90 border border-zinc-700/80 p-2.5 shadow-2xl shadow-zinc-950/80 overflow-hidden hover:border-zinc-500 transition-all duration-500 hover:scale-[1.02]">
+              <img 
+                src="/profile.jpg" 
+                alt="Abdul Rahman Rizwan" 
+                className="w-full h-full object-cover object-top rounded-2xl"
+                style={{ objectPosition: 'center 20%' }}
+              />
             </div>
-          </>
-        )}
-
-        {/* Title */}
-        {currentStep >= 3 && (
-          <div className="text-xl md:text-2xl text-cyan-400 mb-12 min-h-[3rem] font-mono font-[family-name:var(--font-orbitron)] flex items-center justify-center">
-            <span>{typedText}</span>
-            {currentStep === 3 && <span className="animate-pulse ml-1">|</span>}
           </div>
-        )}
+        </div>
 
-        {/* Buttons */}
-        {currentStep === 4 && (
-          <div className="flex flex-wrap gap-4 justify-center animate-fade-in">
+        {/* Right Side: Introduction + Buttons + About Me Summary */}
+        <div className="md:col-span-7 lg:col-span-8 flex flex-col justify-center text-left">
+          {/* Introduction */}
+          <div className="mb-6">
+            <p className="text-zinc-400 text-xs sm:text-sm tracking-widest font-light mb-1">
+              Hello, I'm
+            </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-wide mb-2 bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent">
+              Abdul Rahman Rizwan
+            </h1>
+            <p className="text-xs sm:text-sm text-zinc-300 font-medium tracking-wider">
+              Computer Science & Engineering | AI/ML & Full Stack Development
+            </p>
+          </div>
+
+          {/* Navigation & Action Buttons */}
+          <div className="flex flex-wrap gap-3 mb-6">
             <button
               onClick={() => scrollToSection("projects")}
-              className="group relative px-8 py-4 bg-gradient-to-r from-purple-600 to-cyan-600 rounded-full font-semibold overflow-hidden hover:scale-105 transition-all hover:shadow-2xl hover:shadow-purple-500/50 font-[family-name:var(--font-orbitron)]"
+              className="px-6 py-2.5 bg-zinc-200 text-zinc-950 rounded-full font-bold text-xs tracking-widest hover:bg-white hover:scale-105 transition-all shadow-md shadow-zinc-400/20"
             >
-              <span className="relative z-10">View Projects</span>
-              <div className="absolute inset-0 bg-gradient-to-r from-cyan-600 to-purple-600 opacity-0 group-hover:opacity-100 transition-opacity" />
+              View Projects
             </button>
 
             <a 
-              href="https://drive.google.com/file/d/1AP5JMIvlq8mPBv8tL6rq9BeVMxc3B-pJ/view?usp=sharing" 
+              href="https://drive.google.com/file/d/1eL73Rkroa26W1cY9UyhwX27kwRRv0W3n/view?usp=sharing" 
               target="_blank" 
               rel="noopener noreferrer"
-              className="group px-8 py-4 border-2 border-purple-500 rounded-full font-semibold hover:bg-purple-500/20 hover:scale-105 transition-all hover:shadow-lg hover:shadow-purple-500/30 inline-flex items-center gap-2 font-[family-name:var(--font-orbitron)]"
+              className="px-6 py-2.5 border border-zinc-600 text-zinc-200 rounded-full font-bold text-xs tracking-widest hover:bg-zinc-800 hover:border-zinc-400 hover:scale-105 transition-all inline-flex items-center gap-1.5"
             >
               Download Resume
-              <span className="group-hover:rotate-90 transition-transform duration-300">↓</span>
+              <span className="text-sm">↓</span>
             </a>
 
             <button
               onClick={() => scrollToSection("contact")}
-              className="group px-8 py-4 bg-cyan-500 rounded-full font-semibold hover:scale-105 hover:shadow-2xl hover:shadow-cyan-500/50 transition-all relative overflow-hidden font-[family-name:var(--font-orbitron)]"
+              className="px-6 py-2.5 bg-zinc-800 text-zinc-200 border border-zinc-700 rounded-full font-bold text-xs tracking-widest hover:bg-zinc-700 hover:border-zinc-500 hover:scale-105 transition-all"
             >
-              <span className="relative z-10">Hire Me</span>
-              <div className="absolute inset-0 bg-cyan-600 scale-0 group-hover:scale-100 transition-transform duration-300 rounded-full" />
+              Hire Me
             </button>
           </div>
-        )}
-      </div>
 
-      {/* Light Sweep */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-r from-transparent via-purple-500/10 to-transparent animate-sweep" />
+          {/* About Me Summary (Integrated in Right Column) */}
+          <div className="backdrop-blur-xl bg-[#18181b]/70 border border-zinc-800/90 rounded-2xl p-5 sm:p-6 shadow-xl">
+            <h2 className="text-lg sm:text-xl font-bold mb-3 bg-gradient-to-r from-white via-zinc-200 to-zinc-400 bg-clip-text text-transparent tracking-wider">
+              About Me
+            </h2>
+            <div className="space-y-3 text-xs sm:text-sm text-zinc-300 leading-relaxed font-normal">
+              <p>
+                I'm Abdul Rahman Rizwan A R, a Computer Science & Engineering student at RMK Engineering College, Chennai, with strong foundations in Artificial Intelligence, Machine Learning, and Full Stack Development.
+              </p>
+              <p>
+                Experienced in developing practical AI applications, including fake-job detection systems (JobShield) and industrial safety-precursor analysis (SIFense). Seeking opportunities to apply programming, data science, and web technology skills to practical, scalable solutions.
+              </p>
+              <p>
+                From multi-agent reinforcement learning policy ledgers to robust full-stack architectures, I build scalable systems with proven hackathon achievements, including Smart India Hackathon 2026 (Round 2) and HackNexa by Google.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

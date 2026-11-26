@@ -74,7 +74,7 @@ export default function CursorEffect() {
     <>
       <div
         ref={cursorRef}
-        className="pointer-events-none fixed w-5 h-5 rounded-full border-2 border-purple-500/60 z-[9999]"
+        className="pointer-events-none fixed w-5 h-5 rounded-full border-2 border-zinc-400/80 z-[9999]"
         style={{ 
           willChange: "transform",
           transform: "translate3d(0, 0, 0) translate(-50%, -50%)",
@@ -86,7 +86,7 @@ export default function CursorEffect() {
           ref={(el) => {
             if (el) trailRefs.current[i] = el;
           }}
-          className="pointer-events-none fixed w-1.5 h-1.5 rounded-full bg-cyan-400/40 z-[9998]"
+          className="pointer-events-none fixed w-1.5 h-1.5 rounded-full bg-zinc-300/60 z-[9998]"
           style={{ 
             willChange: "transform, opacity",
             transform: "translate3d(0, 0, 0) translate(-50%, -50%)",

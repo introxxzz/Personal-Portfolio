@@ -1,15 +1,15 @@
 import type { Metadata } from "next";
-import { Orbitron } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
-const orbitron = Orbitron({ 
+const inter = Inter({ 
   subsets: ["latin"],
-  variable: "--font-orbitron",
+  variable: "--font-sans",
 });
 
 export const metadata: Metadata = {
   title: "Abdul Rahman Rizwan - Portfolio",
-  description: "Full Stack Developer | AI Enthusiast",
+  description: "Computer Science & Engineering | AI/ML & Full Stack Development",
 };
 
 export default function RootLayout({
@@ -19,7 +19,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={orbitron.variable}>
+      <body className={`${inter.variable} font-sans`}>
         {children}
       </body>
     </html>
